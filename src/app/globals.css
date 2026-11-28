@@ -167,3 +167,39 @@
  .service-grid{grid-template-columns:1fr}
  .service-card{min-height:200px}
 }
+
+
+/* Industry cards — editorial capability tiles */
+.industry-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-top:48px}
+.industry-card{min-height:265px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;border:1px solid #ffffff19;border-radius:13px;background:linear-gradient(145deg,#17132a 0%,#0d0c18 72%);transition:transform .28s,border-color .28s,background .28s}
+.industry-card:before{content:"";position:absolute;width:180px;height:150px;right:-85px;top:-90px;border-radius:50%;background:#7135ff66;filter:blur(48px);pointer-events:none}
+.industry-card:nth-child(2n):before{background:#13cce866}
+.industry-card:nth-child(3n):before{background:#d52bea66}
+.industry-card:hover{transform:translateY(-5px);border-color:#9d6be877;background:linear-gradient(145deg,#201735,#11101e)}
+.industry-card-top,.industry-card-bottom{display:flex;align-items:center;justify-content:space-between;position:relative;gap:10px}
+.industry-card-top>span,.industry-card-bottom>span{font-size:8px;letter-spacing:.16em;color:#9690aa}
+.industry-card-top svg{color:#c58aff}
+.industry-card:nth-child(2n) .industry-card-top svg{color:#54dff1}
+.industry-card-copy{position:relative;margin:25px 0 20px}
+.industry-card-copy>span{font-size:7px;letter-spacing:.18em;color:#54dff1}
+.industry-card-copy h3{font-size:19px;line-height:1.15;letter-spacing:-.045em;font-weight:550;margin:10px 0}
+.industry-card-copy p{font-size:10px;line-height:1.7;color:#aaa6bb;margin:0}
+.industry-card-bottom{padding-top:13px;border-top:1px solid #ffffff18}
+.industry-card-bottom svg{color:#d18bff}
+
+/* Team profiles — editorial bio cards */
+.people-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:48px;border:0}
+.person-profile{min-height:220px;padding:23px 24px 21px;border:1px solid #ffffff19;border-radius:13px;background:linear-gradient(145deg,#17132a,#0d0c18 75%);overflow:hidden;transition:transform .25s,border-color .25s}
+.person-profile:hover{transform:translateY(-4px);border-color:#a05ee877}
+.person-topline{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.person-profile .person-no{font-size:8px;letter-spacing:.16em;color:#a68acb}
+.person-focus{font-size:7px;letter-spacing:.14em;color:#7e7a94;text-align:right}
+.person-identity{display:flex;align-items:center;gap:15px;margin:27px 0 16px}
+.person-profile .person-mark{width:54px;height:54px;flex:0 0 54px;margin:0;border-radius:15px;background:linear-gradient(140deg,#7929c8,#292e72 65%,#087c9c);font-size:14px;box-shadow:0 8px 28px #6d29ad30}
+.person-profile h3{font-size:16px;margin:0 0 6px}
+.person-profile .person-role{font-size:10px;color:#c2b8d3;margin:0;line-height:1.5}
+.person-profile .person-bio{max-width:510px;font-size:10px;line-height:1.8;color:#aaa6bb;margin:0}
+.person-accent{position:absolute;right:0;bottom:0;width:100px;height:2px;background:linear-gradient(90deg,transparent,#a83df0,#22d9ff);opacity:.75}
+@media(max-width:1000px){.industry-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.industry-grid{gap:10px;margin-top:35px}.industry-card{min-height:245px;padding:16px}.industry-card-copy h3{font-size:16px}.industry-card-copy p{font-size:9px}.people-grid{grid-template-columns:1fr;gap:10px;margin-top:35px}.person-profile{min-height:205px;padding:19px}.person-focus{font-size:6px}}
+@media(max-width:420px){.industry-grid{grid-template-columns:1fr}.industry-card{min-height:210px}.person-topline{align-items:flex-start}.person-focus{max-width:48%}}

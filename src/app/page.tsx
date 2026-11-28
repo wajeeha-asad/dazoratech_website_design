@@ -27,18 +27,24 @@ const projects = [
 ];
 
 const industries = [
-  ["Healthcare", HeartPulse], ["Logistics & supply chain", Truck],
-  ["E-commerce & retail", ShoppingBag], ["Manufacturing & ERP", Factory],
-  ["Startups & SaaS", Rocket], ["Financial services", Landmark],
-  ["Education & EdTech", GraduationCap], ["AgriTech", Sprout],
+  { name:"Healthcare", detail:"Digital experiences and connected systems for care providers and health-focused organisations.", Icon:HeartPulse, tag:"CARE & WELLNESS" },
+  { name:"Logistics & supply chain", detail:"Tools that help teams coordinate movement, operations and the information between them.", Icon:Truck, tag:"MOVEMENT & OPERATIONS" },
+  { name:"E-commerce & retail", detail:"Customer-friendly storefronts and shopping experiences designed around products and people.", Icon:ShoppingBag, tag:"COMMERCE" },
+  { name:"Manufacturing & ERP", detail:"Practical business software for workflows, production environments and day-to-day operations.", Icon:Factory, tag:"INDUSTRY & SYSTEMS" },
+  { name:"Startups & SaaS", detail:"Digital products and web platforms that give new ideas a place to grow.", Icon:Rocket, tag:"PRODUCT & INNOVATION" },
+  { name:"Financial services", detail:"Clear, considered digital touchpoints for organisations where trust and usability matter.", Icon:Landmark, tag:"FINANCE" },
+  { name:"Education & EdTech", detail:"Websites and management platforms that support learning communities and education teams.", Icon:GraduationCap, tag:"LEARNING" },
+  { name:"AgriTech", detail:"Digital tools and accessible experiences for businesses connected to agriculture.", Icon:Sprout, tag:"AGRICULTURE" },
 ] as const;
 
 const team = [
-  ["Danish Malik", "CEO & Founder"], ["Afifa", "Co-Founder"],
-  ["Muhammad Zaryab", "WordPress Developer & Figma Designer"],
-  ["Haider Ali", "Full Stack Developer"], ["Waleed Ahmed", "Web Developer"],
-  ["Sana", "Graphic Designer & Social Media Marketing"],
-  ["Muhammad Naqeeb", "Graphic Designer"],
+  { name:"Danish Malik", role:"CEO & Founder", bio:"Leads the studio's direction and brings the founding vision to its work with clients and the team.", focus:"LEADERSHIP & DIRECTION" },
+  { name:"Afifa", role:"Co-Founder", bio:"Part of the studio's founding leadership, helping shape the people and ideas behind Dazora Tech.", focus:"CO-FOUNDING TEAM" },
+  { name:"Muhammad Zaryab", role:"WordPress Developer & Figma Designer", bio:"Works across website implementation and interface design, connecting the visual direction with the finished experience.", focus:"WEB & UI DESIGN" },
+  { name:"Haider Ali", role:"Full Stack Developer", bio:"Works across front-end and back-end development to bring complete web applications and features together.", focus:"FULL-STACK DEVELOPMENT" },
+  { name:"Waleed Ahmed", role:"Web Developer", bio:"Builds and refines web experiences, helping turn design and requirements into working websites.", focus:"WEB DEVELOPMENT" },
+  { name:"Sana", role:"Graphic Designer & Social Media Marketing", bio:"Brings visual communication and social content together to help brands present themselves consistently.", focus:"DESIGN & SOCIAL" },
+  { name:"Muhammad Naqeeb", role:"Graphic Designer", bio:"Creates visual assets that support a brand's identity and make its communication more recognisable.", focus:"VISUAL DESIGN" },
 ];
 
 const socials = [
@@ -111,11 +117,11 @@ export default function Home() {
       <div className="service-grid">{services.map(([n,t,d,Icon])=><Reveal key={n} className="service-card"><div className="service-card-top"><span>{n} / CAPABILITY</span><span className="service-icon"><Icon size={20}/></span></div><h3>{t}</h3><p>{d}</p><a href="#contact">Let's build <ArrowUpRight size={15}/></a></Reveal>)}</div>
     </div></section>
 
-    <section className="industries section-pad"><div className="section-wrap"><div className="industry-head"><Reveal><Heading eyebrow="04 / WHO WE HELP" title={<>Different worlds.<br/><i>One clear approach.</i></>} copy="We work across industries, adapting the technology to the people and processes behind each business."/></Reveal><span className="industry-aside">CURIOUS BY NATURE.<br/>PRACTICAL BY DESIGN.</span></div><div className="industry-grid">{industries.map(([name,Icon],i)=><div className="industry-cell" key={name}><span>0{i+1}</span><Icon size={20}/><strong>{name}</strong><ArrowUpRight size={15}/></div>)}</div></div></section>
+    <section className="industries section-pad"><div className="section-wrap"><div className="industry-head"><Reveal><Heading eyebrow="04 / WHO WE HELP" title={<>Different worlds.<br/><i>One clear approach.</i></>} copy="We work across industries, adapting the technology to the people and processes behind each business."/></Reveal><span className="industry-aside">CURIOUS BY NATURE.<br/>PRACTICAL BY DESIGN.</span></div><div className="industry-grid">{industries.map(({name,detail,Icon,tag},i)=><article className="industry-card" key={name}><div className="industry-card-top"><span>0{i+1} / INDUSTRY</span><Icon size={22}/></div><div className="industry-card-copy"><span>{tag}</span><h3>{name}</h3><p>{detail}</p></div><div className="industry-card-bottom"><span>BUILT AROUND REAL NEEDS</span><ArrowUpRight size={17}/></div></article>)}</div></div></section>
 
     <section className="studio-section section-pad" id="studio"><div className="section-wrap studio-layout"><Reveal className="studio-art"><div className="studio-orbit orbit-one"/><div className="studio-orbit orbit-two"/><div className="studio-logo"><BrandMark/></div><span className="studio-date">JULY 2022 — THE BEGINNING</span><span className="studio-coord">ISLAMABAD / PAKISTAN</span></Reveal><Reveal className="studio-copy"><Heading eyebrow="05 / THE STUDIO" title={<>Started with curiosity.<br/><i>Growing with purpose.</i></>}/><p className="studio-lead">Dazora Tech began in July 2022, when founder Danish Malik was still a student with a passion for technology, creativity and web development.</p><p>One portfolio website opened the door to professional work. An early project for Allah Tawakal Plastic Electroplating in Lahore became an important milestone. From an individual beginning, the vision grew into a team spanning development, design and digital marketing.</p><p>Today, the ambition is to help businesses build a stronger digital presence through thoughtful, reliable technology.</p><div className="studio-values"><div><strong>2022</strong><span>Founded</span></div><div><strong>Islamabad</strong><span>Based in Pakistan</span></div><div><strong>Worldwide</strong><span>Open outlook</span></div></div></Reveal></div></section>
 
-    <section className="people-section section-pad"><div className="section-wrap"><div className="people-heading"><Reveal><Heading eyebrow="06 / THE PEOPLE" title={<>Different strengths.<br/><i>Shared ambition.</i></>} copy="A team bringing leadership, development, design and marketing together."/></Reveal><span className="people-caption">THE PEOPLE BEHIND<br/>THE PIXELS & CODE.</span></div><div className="people-grid">{team.map(([name,role],i)=><div className="person" key={name}><span className="person-no">0{i+1}</span><div className="person-mark">{name.split(" ").map(x=>x[0]).join("").slice(0,2)}</div><h3>{name}</h3><p>{role}</p></div>)}</div></div></section>
+    <section className="people-section section-pad"><div className="section-wrap"><div className="people-heading"><Reveal><Heading eyebrow="06 / THE PEOPLE" title={<>Different strengths.<br/><i>Shared ambition.</i></>} copy="A team bringing leadership, development, design and marketing together."/></Reveal><span className="people-caption">THE PEOPLE BEHIND<br/>THE PIXELS & CODE.</span></div><div className="people-grid">{team.map(({name,role,bio,focus},i)=><article className="person person-profile" key={name}><div className="person-topline"><span className="person-no">0{i+1} / TEAM</span><span className="person-focus">{focus}</span></div><div className="person-identity"><div className="person-mark">{name.split(" ").map(x=>x[0]).join("").slice(0,2)}</div><div><h3>{name}</h3><p className="person-role">{role}</p></div></div><p className="person-bio">{bio}</p><span className="person-accent"><i/></span></article>)}</div></div></section>
 
     <section className="belief-section section-pad"><div className="section-wrap belief-layout"><Reveal><Heading eyebrow="07 / WHAT GUIDES US" title={<>Build for today.<br/><i>Think beyond it.</i></>} copy="We believe useful software should solve a real problem today and remain dependable as a business grows."/></Reveal><div className="belief-content"><article><span>OUR VISION / 01</span><h3>Earn trust.<br/>Worldwide.</h3><p>To become the most trusted software studio for ambitious companies worldwide — known for quality, reliability, and the ability to turn complex ideas into elegant, scalable products.</p></article><article><span>OUR MISSION / 02</span><h3>Build software<br/>that lasts.</h3><p>We combine technical excellence with a deep understanding of business needs, delivering systems that reduce friction, drive growth, and earn trust over time.</p></article></div></div></section>
 

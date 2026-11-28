@@ -49,12 +49,7 @@ const socials = [
 ];
 
 function BrandMark() {
-  return <span className="brand-symbol" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none">
-    <path d="M8 5C30 7 55 17 56 33C57 49 39 58 8 59V5Z" fill="url(#dazTop)"/>
-    <path d="M8 5C18 22 34 25 40 33C47 43 31 53 8 59C15 45 24 40 24 32C24 24 15 14 8 5Z" fill="url(#dazSide)"/>
-    <path d="M8 5C27 12 45 14 56 33" stroke="#7DEBFF" strokeWidth="1.5" opacity=".9"/>
-    <defs><linearGradient id="dazTop" x1="8" y1="5" x2="56" y2="55"><stop stopColor="#4825E8"/><stop offset=".56" stopColor="#286BFF"/><stop offset="1" stopColor="#F02BEA"/></linearGradient><linearGradient id="dazSide" x1="8" y1="5" x2="40" y2="59"><stop stopColor="#8D27F3"/><stop offset=".58" stopColor="#E92BEA"/><stop offset="1" stopColor="#5220A6"/></linearGradient></defs>
-  </svg></span>;
+  return <img className="brand-symbol" src="/dazora-mark.webp" alt="Dazora Tech symbol" />;
 }
 
 function Reveal({ children, className="" }: {children: React.ReactNode; className?: string}) {
@@ -72,7 +67,7 @@ export default function Home() {
   return <main>
     <div className="topline"><span>INDEPENDENT DIGITAL STUDIO</span><span>ISLAMABAD, PK <i/> WORKING WORLDWIDE</span></div>
     <header className="header">
-      <a className="brand" href="#home" aria-label="Dazora Tech home" onClick={close}><BrandMark/><span>DAZORA<span className="brand-thin">TECH</span></span></a>
+      <a className="brand" href="#home" aria-label="Dazora Tech home" onClick={close}><img className="brand-lockup" src="/dazora-logo.webp" alt="Dazora Tech" /></a>
       <button className="menu-button" onClick={()=>setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen?<X/>:<Menu/>}</button>
       <nav className={menuOpen?"nav nav-open":"nav"}>{[["Work","#work"],["Expertise","#expertise"],["Studio","#studio"],["Contact","#contact"]].map(([n,h])=><a key={n} href={h} onClick={close}>{n}</a>)}<a className="nav-contact" href="#contact" onClick={close}>Start a project <ArrowUpRight size={15}/></a></nav>
     </header>
@@ -116,6 +111,6 @@ export default function Home() {
     <section className="belief-section section-pad"><div className="section-wrap belief-layout"><Reveal><Heading eyebrow="07 / WHAT GUIDES US" title={<>Build for today.<br/><i>Think beyond it.</i></>} copy="We believe useful software should solve a real problem today and remain dependable as a business grows."/></Reveal><div className="belief-content"><article><span>OUR VISION / 01</span><h3>Earn trust.<br/>Worldwide.</h3><p>To become the most trusted software studio for ambitious companies worldwide — known for quality, reliability, and the ability to turn complex ideas into elegant, scalable products.</p></article><article><span>OUR MISSION / 02</span><h3>Build software<br/>that lasts.</h3><p>We combine technical excellence with a deep understanding of business needs, delivering systems that reduce friction, drive growth, and earn trust over time.</p></article></div></div></section>
 
     <section className="contact-section section-pad" id="contact"><div className="section-wrap contact-layout"><Reveal><span className="eyebrow">08 / HAVE SOMETHING IN MIND?</span><h2>Let's make<br/><i>it real.</i></h2><p>Tell us what you’re imagining. We’ll help you find a thoughtful way to bring it to life.</p><a className="contact-cta" href="https://wa.me/923348815028" target="_blank" rel="noreferrer">Start a conversation <ArrowUpRight/></a></Reveal><div className="contact-info"><a href="mailto:dazoratech@gmail.com"><Mail/><span><small>EMAIL</small>dazoratech@gmail.com</span><ArrowUpRight/></a><a href="https://wa.me/923348815028" target="_blank" rel="noreferrer"><Phone/><span><small>CALL / WHATSAPP</small>+92 334 8815028</span><ArrowUpRight/></a><a href="https://maps.app.goo.gl/fTS7fmYQNBqiDED28" target="_blank" rel="noreferrer"><MapPin/><span><small>LOCATION</small>Islamabad, Pakistan</span><ArrowUpRight/></a></div></div></section>
-    <footer className="footer"><div className="footer-top"><a className="brand footer-brand" href="#home"><BrandMark/><span>DAZORA<span className="brand-thin">TECH</span></span></a><p>Started in 2022. Growing through creativity.<br/>Building through technology.</p><a className="back-top" href="#home">BACK TO TOP ↑</a></div><div className="footer-bottom"><span>© 2026 Dazora Tech. All rights reserved.</span><div>{socials.map(([name,url])=><a key={name} href={url} target="_blank" rel="noreferrer">{name}<MoveUpRight size={12}/></a>)}</div><span>ISLAMABAD · PAKISTAN</span></div></footer>
+    <footer className="footer"><div className="footer-top"><a className="brand footer-brand" href="#home"><img className="brand-lockup" src="/dazora-logo.webp" alt="Dazora Tech" /></a><p>Started in 2022. Growing through creativity.<br/>Building through technology.</p><a className="back-top" href="#home">BACK TO TOP ↑</a></div><div className="footer-bottom"><span>© 2026 Dazora Tech. All rights reserved.</span><div>{socials.map(([name,url])=><a key={name} href={url} target="_blank" rel="noreferrer">{name}<MoveUpRight size={12}/></a>)}</div><span>ISLAMABAD · PAKISTAN</span></div></footer>
   </main>;
 }

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import {
-  ArrowDownRight, ArrowRight, ArrowUpRight, Menu, X, Code2, Smartphone,
+  ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, Menu, X, Code2, Smartphone,
   Search, Boxes, HeartPulse, Truck, ShoppingBag, Palette, Video, Globe2,
   GraduationCap, Factory, Sprout, Landmark, Rocket, Mail, MapPin, Phone,
   Layers3, MoveUpRight, Sparkles
@@ -69,6 +69,7 @@ function Heading({eyebrow,title,copy,light=false}:{eyebrow:string;title:React.Re
 
 export default function Home() {
   const [menuOpen,setMenuOpen]=useState(false);
+  const [activeProject,setActiveProject]=useState(0);
   const close=()=>setMenuOpen(false);
   return <main>
     <div className="topline"><span>INDEPENDENT DIGITAL STUDIO</span><span>ISLAMABAD, PK <i/> WORKING WORLDWIDE</span></div>
@@ -107,7 +108,31 @@ export default function Home() {
 
     <section className="work-section section-pad" id="work">
       <div className="section-wrap"><div className="work-head"><Reveal><Heading eyebrow="02 / SELECTED WORK" title={<>Proof in the<br/><i>projects.</i></>} copy="A selection of digital work shared with us. We’re preparing richer case studies and project imagery as those assets become available."/></Reveal><span className="work-count">05 <small>PROJECTS</small></span></div>
-      <div className="work-grid work-grid-browser">{projects.map((p,i)=><Reveal key={p.no} className={`work-card browser-project browser-project-${i+1}`}><a href={p.url} target="_blank" rel="noreferrer" className="work-link"><div className="browser-stage"><div className="browser-window"><div className="browser-toolbar"><div className="browser-dots"><i/><i/><i/></div><span className="browser-address">{p.url.replace(/^https?:\/\//,"").replace(/\/$/,"")}</span><span className="browser-open"><ArrowUpRight size={13}/></span></div><div className={`browser-preview browser-preview-${p.visual}`}><iframe src={p.url} title={`${p.name} website preview`} loading="lazy" referrerPolicy="no-referrer" tabIndex={-1}/><div className="browser-preview-fallback"><span>{p.label}</span><strong>{p.name}</strong><small>OPEN PROJECT <ArrowUpRight size={12}/></small></div></div></div><span className="browser-index">{p.no}</span></div><div className="work-meta"><div><span>{p.type}</span><h3>{p.name}</h3><p>{p.note}</p></div><ArrowUpRight className="work-arrow"/></div></a></Reveal>)}</div>
+      <div className="project-carousel" aria-label="Selected projects">
+        <div className="project-carousel-top">
+          <span className="project-carousel-hint">SELECT A PROJECT TO EXPLORE</span>
+          <div className="project-carousel-controls">
+            <span className="project-carousel-count"><b>{String(activeProject+1).padStart(2,"0")}</b> / {String(projects.length).padStart(2,"0")}</span>
+            <button type="button" className="project-carousel-arrow" aria-label="Previous project" onClick={()=>setActiveProject((v)=>(v-1+projects.length)%projects.length)}><ArrowLeft size={18}/></button>
+            <button type="button" className="project-carousel-arrow" aria-label="Next project" onClick={()=>setActiveProject((v)=>(v+1)%projects.length)}><ArrowRight size={18}/></button>
+          </div>
+        </div>
+        <div className="project-carousel-viewport">
+          <div className="project-carousel-track" style={{transform:`translateX(calc(var(--project-step) * -${activeProject}))`}}>
+            {projects.map((p,i)=><article key={p.no} className={`slide-project slide-project-${i+1} ${i===activeProject?"is-active":""}`}>
+              <a href={p.url} target="_blank" rel="noreferrer" className="slide-project-link">
+                <div className={`slide-project-art art-${p.visual}`}>
+                  <span className="art-label">{p.label}</span><span className="art-number">{p.no}</span>
+                  <div className="art-object">{p.visual==="garden"?<><i/><b/><span/></>:p.visual==="metal"?<strong>AS<span> / </span></strong>:p.visual==="chrome"?<strong>AT</strong>:p.visual==="scent"?<strong>ZENOR</strong>:<strong>سُجُود<br/><small>SUJOODLY</small></strong>}</div>
+                  <span className="slide-project-visit">VIEW PROJECT <ArrowUpRight size={15}/></span>
+                </div>
+                <div className="slide-project-meta"><div><span>{p.type}</span><h3>{p.name}</h3><p>{p.note}</p></div><span className="slide-project-number">{p.no}</span></div>
+              </a>
+            </article>)}
+          </div>
+        </div>
+        <div className="project-carousel-progress" aria-hidden="true"><span style={{width:`${((activeProject+1)/projects.length)*100}%`}}/></div>
+      </div>
       <div className="private-note"><div><span className="eyebrow">IN DEVELOPMENT</span><h3>Behind-the-scenes systems.</h3></div><p>KYMC Complex — hospital management system<br/>Science Star Academy — campus management system<br/><small>Both are not publicly live; details will be shared when approved.</small></p></div>
       </div>
     </section>

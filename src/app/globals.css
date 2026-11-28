@@ -46,3 +46,17 @@
  .brand-lockup{width:148px;height:62px}
  .footer-brand .brand-lockup{width:170px;height:76px}
 }
+
+/* Transparent Dazora symbol: crop its transparent canvas without altering the artwork. */
+.brand{display:flex;align-items:center;gap:11px;letter-spacing:normal}
+.brand-symbol-crop{position:relative;display:block;width:100%;height:100%;overflow:hidden;flex:0 0 auto}
+.brand-symbol-crop .brand-symbol{position:absolute;width:500px;height:500px;max-width:none;object-fit:contain;left:50%;top:50%;transform:translate(-52.8%,-41.2%);filter:drop-shadow(0 0 12px rgba(146,39,237,.35))}
+.brand-symbol-crop-header{width:39px;height:48px}
+.brand-wordmark{font-size:14px;font-weight:600;letter-spacing:.13em;color:#fff;white-space:nowrap}
+.hero-emblem .brand-symbol-crop{width:62%;height:72%}
+.hero-emblem .brand-symbol-crop .brand-symbol{width:500px;height:500px;filter:drop-shadow(0 0 18px #9b42ff)}
+.studio-logo .brand-symbol-crop{width:100px;height:120px}
+.studio-logo .brand-symbol-crop .brand-symbol{width:500px;height:500px;filter:drop-shadow(0 0 18px #9b42ff)}
+.footer-brand .brand-symbol-crop-header{width:48px;height:58px}
+.footer-brand .brand-wordmark{font-size:15px}
+@media(max-width:760px){.brand{gap:9px}.brand-symbol-crop-header{width:34px;height:42px}.brand-wordmark{font-size:12px;letter-spacing:.1em}.footer-brand .brand-symbol-crop-header{width:42px;height:50px}}
